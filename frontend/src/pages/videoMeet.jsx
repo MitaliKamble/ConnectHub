@@ -15,7 +15,8 @@ import ScreenShareIcon from '@mui/icons-material/ScreenShare';
 import StopScreenShareIcon from '@mui/icons-material/StopScreenShare'
 import ChatIcon from '@mui/icons-material/Chat'
 import server from "../environment";
-// import server from '../environment';
+import { useNavigate } from "react-router-dom";
+
 
 const server_url = server;
 
@@ -28,6 +29,7 @@ const peerConfigConnections = {
 }
 
 export default function VideoMeetComponent() {
+    const navigate = useNavigate();
 
     var socketRef = useRef();
     let socketIdRef = useRef();
@@ -399,13 +401,18 @@ export default function VideoMeetComponent() {
         setScreen(!screen);
     }
 
-    let handleEndCall = () => {
+    const handleEndCall = () => {
+
         try {
-            let tracks = localVideoref.current.srcObject.getTracks()
-            tracks.forEach(track => track.stop())
-        } catch (e) { }
-        window.location.href = "/home"
-    }
+            const tracks = localVideoref.current?.srcObject?.getTracks();
+
+            tracks?.forEach(track => track.stop());
+        } catch (e) {
+            console.log(e);
+        }
+
+        navigate("/home");
+    };
 
     let openChat = () => {
         setModal(true);
